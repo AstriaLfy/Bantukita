@@ -23,17 +23,25 @@
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
                 <a href="{{ route('home') }}" class="flex items-center space-x-2">
                     <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
                         <span class="text-white font-bold text-xl">B</span>
                     </div>
                     <span class="text-2xl font-bold text-primary">BantuKita</span>
                 </a>
-                <div class="hidden md:flex space-x-6">
-                    <a href="{{ route('home') }}" class="text-gray-700 hover:text-primary">Beranda</a>
-                    <a href="{{ route('campaigns.index') }}" class="text-gray-700 hover:text-primary">Kampanye</a>
+
+                <!-- Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="{{ route('home') }}" class="text-gray-700 hover:text-primary transition">Beranda</a>
+                    <a href="{{ route('campaigns.index') }}" class="text-gray-700 hover:text-primary transition">Kampanye</a>
+                    <a href="{{ route('blockchain.index') }}" class="text-gray-700 hover:text-primary transition">🔗 Blockchain</a>
                 </div>
-                <a href="{{ route('campaigns.index') }}" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-900">Donasi</a>
+
+                <!-- Button -->
+                <a href="{{ route('campaigns.index') }}" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-900">
+                    Donasi
+                </a>
             </div>
         </div>
     </nav>

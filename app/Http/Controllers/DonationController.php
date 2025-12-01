@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Midtrans\Notification;
+use App\Services\BlockchainService;
 
 class DonationController extends Controller
 {
@@ -86,12 +87,19 @@ class DonationController extends Controller
     }
 
     public function success($orderId)
-    {
-        $donation = Donation::where('order_id', $orderId)->firstOrFail();
-        $campaign = $donation->campaign;
+{
+    $donation = Donation::where('order_id', $orderId)->firstOrFail();
+    $campaign = $donation->campaign;
 
-        return view('donations.success', compact('donation', 'campaign'));
+    if ($donation->status == 'pending') {
+        $donation->update(['status' => 'success']);
+        $campaign->increment('current_amount', $donation->amount);
+        
+        BlockchainService::addBlock($donation);
     }
+
+    return view('donations.success', compact('donation', 'campaign'));
+}
 
     public function notification(Request $request)
     {
