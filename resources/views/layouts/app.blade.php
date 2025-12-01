@@ -25,9 +25,7 @@
             <div class="flex justify-between items-center py-4">
                 <!-- Logo -->
                 <a href="{{ route('home') }}" class="flex items-center space-x-2">
-                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                        <span class="text-white font-bold text-xl">B</span>
-                    </div>
+                    <img src="{{ asset('img/logo.svg') }}" alt="Logo BantuKita" class="w-10 h-10 object-contain">
                     <span class="text-2xl font-bold text-primary">BantuKita</span>
                 </a>
 
